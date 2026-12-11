@@ -49,6 +49,9 @@ fs::path get_executable_path() {
 
 // Default fallback template in case template.cpp is not found
 const std::string DEFAULT_TEMPLATE = R"(// g++ -O2 -std=c++20 {{PROBLEM_NAME}}.cpp -o {{PROBLEM_NAME}}
+#pragma GCC optimize("O3,unroll-loops")
+#pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -68,6 +71,8 @@ using vpll = vector<pll>;
 #define pb push_back
 #define fi first
 #define se second
+#define likely(x)   __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
 
 void solve() {
     
